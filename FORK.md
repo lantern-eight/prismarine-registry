@@ -45,9 +45,8 @@ Bedrock code only (`lib/bedrock/`), so a Java bot reads the same registry as fro
 - **Testing:** `npm install`, then `npm test` (`standard`, then mocha with `--bail`). `test/mcpc.test.js`
   downloads and starts Java servers, and the live Bedrock tests are skipped in the file; offline, run
   `npx mocha --exit test/mcbedrock.test.js`. It loads `bedrock-protocol`, so `raknet-native` must load (a
-  prebuilt binary for the machine, or CMake to build one). Before any change of ours (at `9f6206a`), three
-  tests in "bedrock hashed runtime ids" fail: they fix `diamond_block` at id 192 in Bedrock 1.21.70, and
-  minecraft-data has it elsewhere (with the npm minecraft-data a fourth fails, "does not mutate the shared
-  minecraft-data structures"). The other 10 pass.
+  prebuilt binary for the machine, or CMake to build one). All 13 of those pass (9 more,
+  live ones, are skipped in the file). Two failed until 2026-12-22, on `diamond_block`'s id and state id written as
+  numbers, which minecraft-data has moved since; the test reads them from the data now (`take/current-block-ids-in-tests`).
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
