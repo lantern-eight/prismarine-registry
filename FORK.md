@@ -7,7 +7,7 @@ player for Java and Bedrock Edition. It carries work that isn't in an upstream r
 registry for servers that send block ids as hashes. Mindcraft installs it from a tag of the `integration` branch.
 
 It is built on upstream `master` at `69d2fb0` (release 1.12.0 and a CI change), because that is where mc-zuri's
-pull request starts. Nothing of ours is on it: it is that pull request's head, unchanged. The change is in the
+pull request starts. Its code is that pull request's head, unchanged; ours is one change to its tests. The change is in the
 Bedrock code only (`lib/bedrock/`), so a Java bot reads the same registry as from the npm release.
 
 ## Branches
@@ -16,13 +16,14 @@ Bedrock code only (`lib/bedrock/`), so a Java bot reads the same registry as fro
 |---|---|
 | `master` | Upstream's `master`, exactly. Never committed to |
 | `integration` | Upstream plus everything below, for both editions. Mindcraft pins its tags. Changes come in by merge only |
-| `fix/<name>` | One fix of ours, cut from upstream `master`, offered upstream as a pull request. None yet |
+| `fix/<name>` | One fix of ours, cut from the branch it is offered to, as a pull request: today that is #57's |
 
 ## Changes on `integration`
 
 | Change | From | Upstream | Edition | Leaves when |
 |---|---|---|---|---|
 | Turns the hashed block ids a current Bedrock server sends into blocks: `handleStartGame` remaps every block index to the ids the server chose, and `handleItemRegistry` loads item states from the `item_registry` packet | @mc-zuri's PR, head `9f6206a` (it takes in bedrock-bot's two commits from the closed [#51](https://github.com/PrismarineJS/prismarine-registry/pull/51)) | [#57](https://github.com/PrismarineJS/prismarine-registry/pull/57) open, waits on PrismarineJS/prismarine-block#129 | Bedrock | A release has #57 |
+| The hashed id tests read `diamond_block`'s id and state id from the data, which has moved them since the tests were written. Tests only | Ours, `take/current-block-ids-in-tests` (`aa085ca`) | [mc-zuri/prismarine-registry#4](https://github.com/mc-zuri/prismarine-registry/pull/4) open, to #57's branch | Bedrock | #57 has it |
 
 ## Releases
 
